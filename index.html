@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Чтобы сайт нормально выглядел на телефоне -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo List with API</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="bunny_cupcake.png">
+  <!-- Подключаем стили -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Главная карточка приложения -->
+  <main class="app">
+    <h1>Todo List</h1>
+
+    <!-- Функция 3: статистика и полоса прогресса -->
+    <section class="dashboard">
+      <p id="stats">0 of 0 done (0%)</p>
+      <progress id="progress" value="0" max="100"></progress>
+    </section>
+
+    <!-- API: загрузка случайной задачи (GET) -->
+    <button id="random-btn" class="btn wide">Load random task</button>
+
+    <!-- Добавление своей задачи (POST) -->
+    <h2>Add new todo</h2>
+    <input type="text" id="new-todo-input" placeholder="Enter todo title">
+    <div class="row">
+      <!-- Функция 1: выбор приоритета -->
+      <select id="priority-select" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <!-- Функция 2: выбор дедлайна -->
+      <input type="date" id="deadline-input" aria-label="Deadline">
+      <button id="add-btn" class="btn">Add</button>
+    </div>
+
+    <!-- Сообщения для пользователя -->
+    <p id="status" class="status"></p>
+    <p id="error" class="error"></p>
+
+    <!-- Список задач (заполняется из script.js) -->
+    <h2>Todos</h2>
+    <ul id="todo-list"></ul>
+  </main>
+
+  <!-- Скрипт в конце, чтобы элементы уже были на странице -->
+  <script src="script.js"></script>
+</body>
+</html>

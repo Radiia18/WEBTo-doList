@@ -1,0 +1,70 @@
+/* Палитра: все розовые цвета в одном месте */
+:root {
+  --milk: #f9f0f1;   /* самый светлый: поля и задачи */
+  --blush: #f5dde2;  /* фон страницы */
+  --petal: #ecbdc8;  /* рамки */
+  --rose: #c9728a;   /* кнопки и прогресс */
+  --wine: #6e3346;   /* текст */
+}
+
+/* Общий сброс отступов */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, "Segoe UI", sans-serif; }
+
+/* Фон и центрирование карточки */
+body { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 24px 12px; background: var(--blush); color: var(--wine); }
+
+/* Карточка приложения */
+.app { width: 480px; max-width: 100%; padding: 24px; background: #fff;
+  border: 1px solid var(--petal); border-radius: 18px; }
+
+h1 { text-align: center; font-size: 26px; margin-bottom: 14px; }
+h2 { font-size: 16px; margin: 14px 0 8px; }
+
+/* Блок статистики */
+.dashboard { background: var(--milk); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 14px; }
+
+/* Полоса прогресса (отдельно для Chrome и Firefox) */
+progress { width: 100%; height: 10px; margin-top: 6px; appearance: none; border: none; }
+progress::-webkit-progress-bar { background: var(--petal); border-radius: 10px; }
+progress::-webkit-progress-value { background: var(--rose); border-radius: 10px; }
+progress::-moz-progress-bar { background: var(--rose); border-radius: 10px; }
+
+/* Поля ввода */
+input, select { padding: 8px 10px; border: 1px solid var(--petal); border-radius: 10px;
+  background: var(--milk); color: var(--wine); font-size: 14px; }
+#new-todo-input { width: 100%; margin-bottom: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+#deadline-input { flex: 1; }
+
+/* Кнопки */
+.btn { border: none; border-radius: 999px; padding: 8px 18px; background: var(--rose);
+  color: #fff; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.07); }
+.wide { width: 100%; }
+
+/* Сообщения */
+.status, .error { font-size: 13px; min-height: 18px; margin-top: 8px; }
+.error { color: #a3133c; }
+
+/* Список задач с прокруткой */
+#todo-list { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow-y: auto; }
+
+/* Одна задача; цветная полоска слева показывает приоритет */
+.todo-item { display: flex; align-items: center; gap: 8px; padding: 9px 10px;
+  background: var(--milk); border-radius: 10px; border-left: 6px solid var(--petal); }
+.todo-item.medium { border-left-color: var(--rose); }
+.todo-item.high { border-left-color: var(--wine); }
+.todo-checkbox { width: 16px; height: 16px; accent-color: var(--rose); }
+.todo-info { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.todo-info small { display: block; opacity: 0.75; }
+
+/* Выполненная задача */
+.completed .todo-title { text-decoration: line-through; opacity: 0.6; }
+
+/* Просроченная задача */
+.todo-item.overdue { background: #fbd5df; outline: 2px solid #a3133c; }
+
+.todo-edit-btn { border: 1px solid var(--petal); background: #fff; color: var(--wine);
+  border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.todo-edit-input { flex: 1; min-width: 0; }
